@@ -1,0 +1,4 @@
+export function getProgress(item){const children=item.children||[];if(!children.length)return item.type==='task'?(item.completed?100:0):(item.manualProgress??0);return Math.round(children.reduce((s,c)=>s+getProgress(c),0)/children.length)}
+export function projectProgress(project){return getProgress({children:project.children||[]})}
+export function countItems(items=[]){return items.reduce((a,item)=>{if(item.children?.length)return addCounts(a,countItems(item.children));a.total++;if(item.completed)a.done++;return a},{done:0,total:0})}
+function addCounts(a,b){a.done+=b.done;a.total+=b.total;return a}
