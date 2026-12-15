@@ -1,0 +1,4 @@
+import {DEFAULT_CATEGORIES,STORAGE_KEY} from './constants.js';
+export function createInitialData(){return{version:1,projects:[],categories:DEFAULT_CATEGORIES,activity:[],settings:{dashboardView:'cards'}}}
+export function loadData(){try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return createInitialData();const p=JSON.parse(raw);return{...createInitialData(),...p,categories:p.categories||DEFAULT_CATEGORIES,activity:p.activity||[]}}catch{return createInitialData()}}
+export function saveData(data){localStorage.setItem(STORAGE_KEY,JSON.stringify({...data,savedAt:new Date().toISOString()}))}
