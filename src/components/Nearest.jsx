@@ -11,7 +11,7 @@ export default function Nearest({ project, color, onToggle, onShow }) {
   const list = nearest(project);
   if (!list.length) return null;
   return (
-    <div className="card">
+    <div className="card nearest">
       <b>Ближайшие сроки</b>
       {list.map(({ node, path }) => {
         const c = count(node);

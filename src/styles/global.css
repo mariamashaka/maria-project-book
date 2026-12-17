@@ -65,3 +65,4 @@ label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-w
 .center { text-align: center; padding: 40px 20px; }
 .notice { background: #FFE3B8; color: #5A2E00; padding: 8px 14px; font-size: 13px; font-weight: 700; }
 .noderow small.block { display: block; }
+.card.nearest { border: 3px solid #4A2C20; }
