@@ -5,7 +5,8 @@ import TopBar from './TopBar.jsx';
 export default function Budgets({ book }) {
   const { projects } = book.data;
   const withBudget = projects.filter((p) => p.budget);
-  const without = projects.filter((p) => !p.budget);
+  const free = projects.filter((p) => p.free);
+  const without = projects.filter((p) => !p.budget && !p.free);
   return (
     <>
       <TopBar title="Бюджет" />
@@ -17,6 +18,8 @@ export default function Budgets({ book }) {
             <BudgetCard project={p} />
           </section>
         ))}
+        {free.length > 0 && <h2>Бесплатно ♡</h2>}
+        {free.map((p) => <a key={p.id} className="card" href={`#p/${p.id}`}><b>{p.title}</b></a>)}
         {without.length > 0 && <h2>Добавить бюджет</h2>}
         {without.map((p) => <a key={p.id} className="add link" href={`#b/${p.id}`}>+ {p.title}</a>)}
       </main>

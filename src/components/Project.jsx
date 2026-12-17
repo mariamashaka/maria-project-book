@@ -42,6 +42,7 @@ export default function Project({ book, project }) {
           )}
           <button className="title" onClick={() => setEdit({ node: n })}>
             {n.title}
+            {n.free && <span className="tag free"> бесплатно ♡</span>}
             {n.due && <small className={late ? 'late' : ''}> до {ru(n.due)}</small>}
             {beyond && <small className="late"> · позже срока {ru(limit)}, исправь</small>}
           </button>
@@ -63,7 +64,7 @@ export default function Project({ book, project }) {
       <header>
         <a href="#home" className="back">← Все проекты</a>
         <div className="row">
-          <h1>{project.title}</h1>
+          <h1>{project.title} {project.free && <span className="tag free">бесплатно ♡</span>}</h1>
           <span className="row"><b className="big">{percent(projectRatio(project))}%</b>
             <button className="icon" aria-label="Изменить проект" onClick={() => setEditProject(true)}>✎</button></span>
         </div>
@@ -102,10 +103,10 @@ export default function Project({ book, project }) {
         <NodeForm key={edit.node?.id || edit.parent || 'new'} node={edit.node} canMove={!byDate}
           max={limitFor(project, edit.node ? parentOf(project.children, edit.node.id) : edit.parent)}
           onClose={() => setEdit(null)}
-          onSave={(titles, due) => {
-            if (edit.node) tree((t) => mapNode(t, edit.node.id, (n) => ({ ...n, title: titles[0], due })));
+          onSave={(titles, due, free) => {
+            if (edit.node) tree((t) => mapNode(t, edit.node.id, (n) => ({ ...n, title: titles[0], due, free })));
             else {
-              const added = titles.map((x) => newNode(x, due));
+              const added = titles.map((x) => ({ ...newNode(x, due), free }));
               if (edit.parent) { tree((t) => mapNode(t, edit.parent, (n) => ({ ...n, children: [...n.children, ...added] }))); flip(edit.parent, true); }
               else tree((t) => [...t, ...added]);
             }
@@ -126,6 +127,7 @@ function NodeForm({ node, max, canMove, onSave, onClose, onMove, onDelete }) {
   const ru = (d) => d.split('-').reverse().join('.');
   const [text, setText] = useState(node?.title || '');
   const [due, setDue] = useState(node?.due || '');
+  const [free, setFree] = useState(!!node?.free);
   return (
     <Sheet title={node ? 'Изменить' : 'Добавить'} onClose={onClose}
       onSubmit={() => {
@@ -134,13 +136,14 @@ function NodeForm({ node, max, canMove, onSave, onClose, onMove, onDelete }) {
         if (due && max && due > max) return window.alert(`Нельзя позже ${ru(max)}: это срок этапа или проекта, внутри которого пункт.`);
         const after = node && latestAfter(node.children, due);
         if (after) return window.alert(`Внутри есть «${after.title}» до ${ru(after.due)}. Сначала перенеси этот срок.`);
-        onSave(titles, due);
+        onSave(titles, due, free);
       }}>
       <label>{node ? 'Название' : 'Название (каждая строчка — отдельный квадратик)'}
         {node ? <input value={text} onChange={(e) => setText(e.target.value)} />
           : <textarea rows={4} autoFocus value={text} onChange={(e) => setText(e.target.value)} />}
       </label>
       <label>Дедлайн (можно не ставить{max ? `, не позже ${ru(max)}` : ''})<input type="date" max={max || undefined} value={due} onChange={(e) => setDue(e.target.value)} /></label>
+      <label className="check"><input type="checkbox" checked={free} onChange={(e) => setFree(e.target.checked)} />Бесплатно ♡</label>
       {node && (
         <div className="row">
           {canMove && <button type="button" onClick={() => onMove(-1)}>↑ выше</button>}

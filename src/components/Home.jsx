@@ -49,7 +49,7 @@ export default function Home({ book }) {
                     onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setDragging(p.id); }}
                     onPointerMove={move} onPointerUp={drop} onPointerCancel={drop}>⠿</button>
                   <a href={`#p/${p.id}`}>
-                    <span className="row"><b>{p.title}</b><b style={{ color: s.color }}>{r}%</b></span>
+                    <span className="row"><b>{p.title} {p.free && <span className="tag free">бесплатно ♡</span>}</b><b style={{ color: s.color }}>{r}%</b></span>
                     <span className="bar"><i style={{ width: `${r}%`, background: s.color }} /></span>
                     <span className="row small">
                       <span>{p.deadline ? `до ${p.deadline.split('-').reverse().join('.')}` : p.year || 'без срока'}</span>

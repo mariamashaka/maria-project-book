@@ -12,6 +12,7 @@ export default function ProjectForm({ spheres, value, onSave, onClose, children 
       <label>Начало<input type="date" {...field('start')} /></label>
       <label>Финальный дедлайн (можно не ставить)<input type="date" {...field('deadline')} /></label>
       <label>Год, если без точной даты<input type="number" min="2024" max="2100" {...field('year')} /></label>
+      <label className="check"><input type="checkbox" checked={!!f.free} onChange={(e) => setF({ ...f, free: e.target.checked })} />Бесплатно ♡</label>
       {children}
     </Sheet>
   );
