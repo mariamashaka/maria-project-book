@@ -4,6 +4,7 @@ import { useBook } from './lib/useBook.js';
 import Auth from './components/Auth.jsx';
 import Home from './components/Home.jsx';
 import Project from './components/Project.jsx';
+import Budget from './components/Budget.jsx';
 import Years from './components/Years.jsx';
 import Settings from './components/Settings.jsx';
 
@@ -31,12 +32,13 @@ function Book({ userId }) {
     return () => window.removeEventListener('hashchange', on);
   }, []);
   if (!book.data) return <p className="center">{book.status || 'Открываю тетрадку…'}</p>;
-  const id = route.startsWith('p/') ? route.slice(2) : null;
+  const id = /^[pb]\//.test(route) ? route.slice(2) : null;
   const project = id && book.data.projects.find((p) => p.id === id);
   return (
     <div className="app">
       {book.status && <div className="notice" role="status">{book.status}</div>}
-      {project ? <Project book={book} project={project} />
+      {project && route.startsWith('b/') ? <Budget key={id} book={book} project={project} />
+        : project ? <Project book={book} project={project} />
         : route === 'years' ? <Years book={book} />
         : route === 'settings' ? <Settings book={book} />
         : <Home book={book} />}

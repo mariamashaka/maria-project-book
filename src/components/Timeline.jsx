@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { money } from '../lib/budget.js';
 import { percent, ratio, timeline } from '../lib/model.js';
 
 const short = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('ru', { day: 'numeric', month: 'short' }).replace('.', '');
@@ -20,9 +21,17 @@ export default function Timeline({ project }) {
     return true;
   });
 
+  // Монеты: к этой дате должна быть собрана сумма.
+  const span = Math.max(Date.parse(project.deadline) - Date.parse(t.start), 86400000);
+  const coins = (project.budget?.targets || []).map((c) => ({
+    id: c.id, date: c.due, title: `Собрать ${money(c.amount)}`,
+    at: Math.min(100, Math.max(0, ((Date.parse(c.due) - Date.parse(t.start)) / span) * 100)),
+  }));
+
   // Нажатие на линию показывает ближайшие к пальцу даты (соседние — все сразу).
   const points = [
     ...t.marks.map((m) => ({ ...m, done: percent(ratio(project.children.find((n) => n.id === m.id))) })),
+    ...coins,
     { id: 'end', at: 100, date: project.deadline, title: 'Финальный дедлайн' },
   ];
   const pick = (e) => {
@@ -45,6 +54,7 @@ export default function Timeline({ project }) {
         </svg>
         <i className="mark" style={{ left: 0 }} />
         {t.marks.map((m) => <i key={m.id} className="mark" style={{ left: `${m.at}%` }} />)}
+        {coins.map((c) => <i key={c.id} className="coin" style={{ left: `${c.at}%` }} />)}
         <i className="mark end" style={{ left: '100%' }} />
         <span className="date first" style={{ left: 0 }}>{short(t.start)}</span>
         {labels.map((m) => <span key={m.id} className="date" style={{ left: `${m.at}%`, transform: 'translateX(-50%)' }}>{short(m.date)}</span>)}

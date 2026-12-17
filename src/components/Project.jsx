@@ -3,6 +3,7 @@ import { count, latestAfter, leaves, limitFor, ordered, parentOf, mapNode, moveN
 import Timeline from './Timeline.jsx';
 import ProjectForm from './ProjectForm.jsx';
 import Sheet from './Sheet.jsx';
+import BudgetCard from './BudgetCard.jsx';
 import Nearest from './Nearest.jsx';
 
 export default function Project({ book, project }) {
@@ -78,6 +79,7 @@ export default function Project({ book, project }) {
             try { localStorage.setItem(`open-${project.id}`, JSON.stringify(next)); } catch { /* не страшно */ }
             setTimeout(() => document.getElementById(`n-${id}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 50);
           }} />
+        <BudgetCard project={project} />
         {ordered(project.children, byDate).map((n) => node(n, 0, project.deadline))}
         <button className="add" onClick={() => setEdit({ parent: null })}>+ добавить этап или задачу</button>
       </main>
