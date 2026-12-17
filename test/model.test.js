@@ -1,0 +1,33 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { timeline, projectRatio, percent, moveNode, stuck } from '../src/lib/model.js';
+
+const n = (id, due, done, children = []) => ({ id, title: id, due, done, children });
+const project = (mod) => ({
+  start: '2026-11-01', deadline: '2027-03-01', createdAt: '2026-11-01',
+  children: [n('a', '2026-12-01', true), n('m', '2026-12-15', mod), n('g', '2027-03-01', false, [n('1', '', true), n('2', '', false)])],
+});
+
+test('красный, пока просроченный этап не закрыт', () => {
+  assert.equal(timeline(project(false), '2026-12-17').late[0].id, 'm');
+  assert.equal(timeline(project(true), '2026-12-17').late.length, 0);
+});
+test('даты стоят пропорционально времени, человечек идёт по этапам', () => {
+  const t = timeline(project(false), '2026-12-17');
+  assert.equal(t.marks[0].at, 25);
+  assert.ok(t.pos > 25 && t.pos < 100);
+});
+test('всё сделано = 100', () => {
+  const p = project(true);
+  p.children[2].children[1].done = true;
+  assert.equal(timeline(p, '2026-12-17').pos, 100);
+  assert.equal(percent(projectRatio(p)), 100);
+});
+test('пустой проект и проект без дедлайна', () => {
+  assert.equal(projectRatio({ children: [] }), 0);
+  assert.equal(timeline({ children: [] }), null);
+  assert.equal(stuck({ children: [], createdAt: '2020-01-01' }), false);
+});
+test('перемещение внутри вложенного блока', () => {
+  assert.deepEqual(moveNode(project(true).children, '2', -1)[2].children.map((c) => c.id), ['2', '1']);
+});

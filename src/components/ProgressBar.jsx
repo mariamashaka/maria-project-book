@@ -1,1 +1,0 @@
-export default function ProgressBar({value=0}){return <div className="progress"><div className="progress__fill" style={{width:`${value}%`}}/></div>}

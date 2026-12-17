@@ -1,3 +1,0 @@
-export function updateTree(items,id,updater){return items.map(item=>item.id===id?updater(item):{...item,children:item.children?.length?updateTree(item.children,id,updater):item.children||[]})}
-export function removeTreeItem(items,id){return items.filter(x=>x.id!==id).map(x=>({...x,children:x.children?.length?removeTreeItem(x.children,id):[]}))}
-export function addChild(items,parentId,child){if(!parentId)return[...items,child];return items.map(x=>x.id===parentId?{...x,children:[...(x.children||[]),child]}:{...x,children:x.children?.length?addChild(x.children,parentId,child):x.children||[]})}
