@@ -146,3 +146,16 @@ export function latestAfter(nodes, date) {
   const all = (list) => list.flatMap((n) => [n, ...all(kids(n))]);
   return all(nodes).filter((n) => n.due > date).sort((a, b) => b.due.localeCompare(a.due))[0] || null;
 }
+
+// Ближайшие незакрытые сроки на любой глубине (просроченные идут первыми).
+export function nearest(project, limit = 3) {
+  const found = [];
+  const walk = (nodes, path) => nodes.forEach((node) => {
+    if (node.due && ratio(node) < 1) found.push({ node, path });
+    walk(kids(node), [...path, node]);
+  });
+  walk(kids(project), []);
+  return found.sort((a, b) => a.node.due.localeCompare(b.node.due) || b.path.length - a.path.length).slice(0, limit);
+}
+
+export const daysLeft = (due, now = today()) => Math.round(days(now, due));

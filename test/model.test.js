@@ -44,3 +44,10 @@ test('подзадача не позже задачи и проекта', () => 
   assert.equal(parentOf(p.children, 'a'), null);
   assert.equal(latestAfter(p.children, '2026-12-10').id, 'g');
 });
+import { nearest, daysLeft } from '../src/lib/model.js';
+
+test('ближайшие сроки берутся и из подзадач, сделанные пропускаются', () => {
+  const p = { children: [n('t', '2027-03-15', false, [n('s', '2026-12-20', false), n('d', '2026-12-18', true)]), n('a', '2026-12-30', false), n('z', '2027-05-01', false)] };
+  assert.deepEqual(nearest(p).map((x) => x.node.id), ['s', 'a', 't']);
+  assert.equal(daysLeft('2026-12-20', '2026-12-17'), 3);
+});

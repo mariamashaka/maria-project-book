@@ -3,6 +3,7 @@ import { count, latestAfter, leaves, limitFor, ordered, parentOf, mapNode, moveN
 import Timeline from './Timeline.jsx';
 import ProjectForm from './ProjectForm.jsx';
 import Sheet from './Sheet.jsx';
+import Nearest from './Nearest.jsx';
 
 export default function Project({ book, project }) {
   const [editProject, setEditProject] = useState(false);
@@ -31,7 +32,7 @@ export default function Project({ book, project }) {
     const beyond = n.due && limit && n.due > limit;
     const inner = n.due && (!limit || n.due < limit) ? n.due : limit;
     return (
-      <div key={n.id} className={depth ? 'node child' : 'card node'}>
+      <div key={n.id} id={`n-${n.id}`} className={depth ? 'node child' : 'card node'}>
         <div className="noderow">
           {parent ? (
             <button className="chev" aria-expanded={shown} aria-label={`Раскрыть: ${n.title}`} onClick={() => flip(n.id, !shown)}>{shown ? '▾' : '▸'}</button>
@@ -68,6 +69,15 @@ export default function Project({ book, project }) {
       </header>
       <main>
         <Timeline project={project} />
+        <Nearest project={project} color={color}
+          onToggle={(id) => tree((t) => mapNode(t, id, toggle))}
+          onShow={(path, id) => {
+            const next = { ...open };
+            path.forEach((n) => { next[n.id] = true; });
+            setOpen(next);
+            try { localStorage.setItem(`open-${project.id}`, JSON.stringify(next)); } catch { /* не страшно */ }
+            setTimeout(() => document.getElementById(`n-${id}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 50);
+          }} />
         {ordered(project.children, byDate).map((n) => node(n, 0, project.deadline))}
         <button className="add" onClick={() => setEdit({ parent: null })}>+ добавить этап или задачу</button>
       </main>

@@ -64,3 +64,4 @@ label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-w
 .auth { max-width: 360px; margin: 0 auto; padding: 48px 20px; display: flex; flex-direction: column; gap: 14px; }
 .center { text-align: center; padding: 40px 20px; }
 .notice { background: #FFE3B8; color: #5A2E00; padding: 8px 14px; font-size: 13px; font-weight: 700; }
+.noderow small.block { display: block; }
