@@ -42,7 +42,7 @@ nav a.on { background: #F4EADB; color: #4A2C20; }
 .box { width: 34px; height: 34px; min-height: 34px; flex: none; padding: 0; border-width: 3px; border-radius: 8px; }
 .squares { display: flex; flex-wrap: wrap; gap: 4px; min-height: 0; border: 0; background: none; padding: 0 0 4px 42px; }
 .squares i { width: 14px; height: 14px; border: 2px solid; border-radius: 4px; }
-.line { position: relative; height: 92px; margin: 0 16px; }
+.line { cursor: pointer; position: relative; height: 92px; margin: 0 16px; }
 .track { position: absolute; left: 0; right: 0; top: 42px; height: 8px; border-radius: 4px; background: #EADBC4; }
 .track.fill { right: auto; }
 .now { position: absolute; top: 30px; height: 32px; border-left: 2px dashed #4A2C20; }

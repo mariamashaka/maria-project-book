@@ -31,3 +31,16 @@ test('пустой проект и проект без дедлайна', () => 
 test('перемещение внутри вложенного блока', () => {
   assert.deepEqual(moveNode(project(true).children, '2', -1)[2].children.map((c) => c.id), ['2', '1']);
 });
+import { ordered, limitFor, latestAfter, parentOf } from '../src/lib/model.js';
+
+test('порядок по датам, без даты в конце', () => {
+  assert.deepEqual(ordered([n('x', ''), n('b', '2027-02-01'), n('a', '2027-01-01')], true).map((c) => c.id), ['a', 'b', 'x']);
+});
+test('подзадача не позже задачи и проекта', () => {
+  const p = project(false);
+  assert.equal(limitFor(p, 'm'), '2026-12-15');
+  assert.equal(limitFor(p, null), '2027-03-01');
+  assert.equal(parentOf(p.children, '1'), 'g');
+  assert.equal(parentOf(p.children, 'a'), null);
+  assert.equal(latestAfter(p.children, '2026-12-10').id, 'g');
+});

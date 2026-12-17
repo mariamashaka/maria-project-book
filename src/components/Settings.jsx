@@ -43,6 +43,13 @@ export default function Settings({ book }) {
         <button className="add" onClick={() => book.change((d) => ({ ...d, spheres: [...d.spheres, { id: uid(), name: 'Новая сфера', color: COLORS[d.spheres.length % COLORS.length] }] }))}>+ сфера</button>
         <p className="hint">Удалить можно только пустую сферу.</p>
 
+        <h2>Порядок этапов и задач</h2>
+        <select aria-label="Порядок этапов и задач" value={(book.data.sortByDate ?? true) ? 'date' : 'manual'}
+          onChange={(e) => book.change((d) => ({ ...d, sortByDate: e.target.value === 'date' }))}>
+          <option value="date">По датам, автоматически</option>
+          <option value="manual">Вручную (стрелки ↑ ↓)</option>
+        </select>
+
         <h2>Копия</h2>
         <button onClick={() => download(book.data, `proekty-${today()}.json`)}>Скачать копию</button>
         <label className="file">Восстановить из копии

@@ -112,3 +112,37 @@ export function fromOld(old) {
     })),
   };
 }
+
+// Порядок на экране: по датам (без даты — в конце) или как расставлено вручную.
+export const ordered = (nodes, byDate) =>
+  byDate ? [...nodes].sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999')) : nodes;
+
+// Самый поздний разрешённый срок внутри parentId: ближайший срок выше по дереву или дедлайн проекта.
+export function limitFor(project, parentId) {
+  const walk = (nodes, limit) => {
+    for (const n of nodes) {
+      const own = n.due && (!limit || n.due < limit) ? n.due : limit;
+      if (n.id === parentId) return { limit: own };
+      const found = walk(kids(n), own);
+      if (found) return found;
+    }
+    return null;
+  };
+  return walk(kids(project), project.deadline || '')?.limit ?? project.deadline ?? '';
+}
+
+export const parentOf = (nodes, id, parent = null) => {
+  for (const n of nodes) {
+    if (n.id === id) return parent;
+    const found = parentOf(kids(n), id, n.id);
+    if (found !== undefined) return found;
+  }
+  return undefined;
+};
+
+// Самый дальний пункт внутри, срок которого позже указанной даты.
+export function latestAfter(nodes, date) {
+  if (!date) return null;
+  const all = (list) => list.flatMap((n) => [n, ...all(kids(n))]);
+  return all(nodes).filter((n) => n.due > date).sort((a, b) => b.due.localeCompare(a.due))[0] || null;
+}
