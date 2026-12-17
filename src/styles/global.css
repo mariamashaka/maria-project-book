@@ -75,3 +75,4 @@ label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-w
 .coinicon { display: flex; align-items: center; justify-content: center; }
 .coinicon::after { content: ''; width: 22px; height: 22px; border-radius: 50%; background: #E0A526; border: 3px solid #4A2C20; }
 .row > button { flex: 1; }
+.gear { display: flex; width: 44px; height: 44px; flex: none; align-items: center; justify-content: center; border: 2px solid #8A6450; border-radius: 12px; }

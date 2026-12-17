@@ -5,6 +5,7 @@ import Auth from './components/Auth.jsx';
 import Home from './components/Home.jsx';
 import Project from './components/Project.jsx';
 import Budget from './components/Budget.jsx';
+import Budgets from './components/Budgets.jsx';
 import Years from './components/Years.jsx';
 import Settings from './components/Settings.jsx';
 
@@ -40,12 +41,13 @@ function Book({ userId }) {
       {project && route.startsWith('b/') ? <Budget key={id} book={book} project={project} />
         : project ? <Project book={book} project={project} />
         : route === 'years' ? <Years book={book} />
+        : route === 'money' ? <Budgets book={book} />
         : route === 'settings' ? <Settings book={book} />
         : <Home book={book} />}
       <nav>
-        <a href="#home" className={route === 'home' || project ? 'on' : ''}>Проекты</a>
+        <a href="#home" className={route === 'home' || route.startsWith('p/') ? 'on' : ''}>Проекты</a>
         <a href="#years" className={route === 'years' ? 'on' : ''}>Годы</a>
-        <a href="#settings" className={route === 'settings' ? 'on' : ''}>Настройки</a>
+        <a href="#money" className={route === 'money' || route.startsWith('b/') ? 'on' : ''}>Бюджет</a>
       </nav>
     </div>
   );

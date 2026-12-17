@@ -27,7 +27,10 @@ export default function Settings({ book }) {
   const conflict = book.conflict();
   return (
     <>
-      <header><h1>Настройки</h1></header>
+      <header>
+        <a href="#home" className="back">← Все проекты</a>
+        <h1>Настройки</h1>
+      </header>
       <main>
         <h2>Сферы</h2>
         {spheres.map((s, i) => (

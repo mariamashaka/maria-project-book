@@ -1,3 +1,4 @@
+import TopBar from './TopBar.jsx';
 import { useRef, useState } from 'react';
 import { percent, projectRatio, stuck, overdue, today, uid } from '../lib/model.js';
 import ProjectForm from './ProjectForm.jsx';
@@ -34,7 +35,7 @@ export default function Home({ book }) {
 
   return (
     <>
-      <header><h1>Мои проекты</h1></header>
+      <TopBar title="Мои проекты" />
       <main>
         {spheres.map((s, i) => (
           <section key={s.id} data-sphere={s.id}>

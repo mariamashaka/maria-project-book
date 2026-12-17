@@ -1,3 +1,4 @@
+import TopBar from './TopBar.jsx';
 import { percent, projectRatio } from '../lib/model.js';
 
 export default function Years({ book }) {
@@ -18,7 +19,7 @@ export default function Years({ book }) {
   const none = projects.filter((p) => !yearOf(p));
   return (
     <>
-      <header><h1>Годы</h1></header>
+      <TopBar title="Годы" />
       <main>
         {years.map((y) => {
           const list = projects.filter((p) => yearOf(p) === y);
